@@ -16,8 +16,17 @@ public class CustomerCategory
 ## Mapping by manual
 ```cs
 List<Customer> customers =
-    db.Query<Customer>(
-    "select * from Customers where CustomerId > @CustomerId",
+    db.Query<Customer>(@"
+        select 
+            * 
+        from 
+            Customers Customer
+        inner join
+            CustomerCategories Category
+        on
+            Category.CustomerCategoryId = Customer.CustomerCategoryId
+        where 
+            Customer.CustomerId > @CustomerId",
     new { CustomerId = 10 })
     .ForEach((model, currentRow, state) =>
     {
@@ -32,8 +41,17 @@ List<Customer> customers =
 ## Mapping by Map function
 ```cs
 List<Customer> customers =
-    db.Query<Customer>(
-        "select * from Customers where CustomerId > @CustomerId",
+    db.Query<Customer>(@"
+        select 
+            * 
+        from 
+            Customers Customer
+        inner join
+            CustomerCategories Category
+        on
+            Category.CustomerCategoryId = Customer.CustomerCategoryId
+        where 
+            Customer.CustomerId > @CustomerId",
         new { CustomerId = 10 })    
     .ForEach((model, currentRow, state) =>
     {
