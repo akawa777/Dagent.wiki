@@ -1,5 +1,17 @@
 Welcome to the Dagent wiki!
 
+## Getting Started: Your first query
+```cs
+public class Customer
+{
+    public int CustomerId { get; set; }
+    public string Name { get; set; }        
+}
+
+DagentDatabase db = new DagentDatabase("connectionStringName");
+List<Customer> customers = db.Query<Customer>("select * from Customers").Fetch();
+```
+
 ## Query
 1. [Single](wiki/Query Single)
 1. [List](wiki/Query List)
