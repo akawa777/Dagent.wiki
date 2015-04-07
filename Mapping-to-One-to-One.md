@@ -4,13 +4,13 @@ public class Customer
 {
     public int CustomerId { get; set; }
     public string Name { get; set; }
-    public int CustomerCategory { get; set; }
+    public CustomerCategory CustomerCategory { get; set; }
 }
 
 public class CustomerCategory
 {
     public int CustomerCategoryId { get; set; }
-    public int CategoryName { get; set; }
+    public string CategoryName { get; set; }
 }
 ```
 ## Mapping by manual
@@ -32,7 +32,7 @@ List<Customer> customers =
     {
         CustomerCategory category = new CustomerCategory();
         category.CustomerCategoryId = currentRow.Get<int>("CustomCaregoryId");
-        category.CategoryName = currentRow.Get<int>("CategoryName");
+        category.CategoryName = currentRow.Get<string>("CategoryName");
 
         model.CustomerCategory = category;
     })
