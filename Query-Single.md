@@ -1,9 +1,9 @@
-## From Table Name
+## Table Name
 ```cs
 Customer customer = 
     db.Query<Customer>("Customers", new { CustomerId = 1 }).Single();
 ```
-## From Sql
+## Sql
 ```cs
 Customer customer = 
     db.Query<Customer>(
