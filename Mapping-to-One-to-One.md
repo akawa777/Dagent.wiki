@@ -1,4 +1,4 @@
-## Target Models
+## Target models
 ```cs
 public class Customer
 {
