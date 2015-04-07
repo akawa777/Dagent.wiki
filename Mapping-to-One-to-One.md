@@ -37,6 +37,7 @@ List<Customer> customers =
         category.CustomerCategoryId = currentRow.Get<int>("CustomCaregoryId");
         category.CategoryName = currentRow.Get<int>("CategoryName");
 
-        model.CustomerCategory = category;    })
+        model.CustomerCategory = category;
+    })
     .Fetch();
 ```
