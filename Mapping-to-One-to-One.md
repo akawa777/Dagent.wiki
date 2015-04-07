@@ -53,6 +53,9 @@ List<Customer> customers =
         where 
             Customer.CustomerId > @CustomerId",
         new { CustomerId = 10 })    
-    .ForEach((model, currentRow, state) => currentRow.Map(model, x => x.CustomerCategory))
+    .ForEach((model, currentRow, state) => 
+    {
+        currentRow.Map(model, x => x.CustomerCategory);
+    })
     .Fetch();
 ```
