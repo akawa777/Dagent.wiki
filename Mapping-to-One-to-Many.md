@@ -2,11 +2,6 @@
 ```cs
 public class Customer
 {
-    public Customer()
-    {
-        this.CustomerPurchases = new List<CustomerPurchase>();
-    }
-
     public int CustomerId { get; set; }
     public string Name { get; set; }
     public List<CustomerPurchase> CustomerPurchases { get; set; } 
