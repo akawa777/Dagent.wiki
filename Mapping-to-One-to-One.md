@@ -33,9 +33,10 @@ List<Customer> customers =
     new { CustomerId = 10 })
     .ForEach((model, currentRow, state) =>
     {
-        model.CustomerCategory = new CustomerCategory();
-        model.CustomerCategory.CustomerCategoryId = currentRow.Get<int>("CustomCaregoryId");
-        model.CustomerCategory.CategoryName = currentRow.Get<int>("CategoryName");        
-    })
+        CustomerCategory category = new CustomerCategory();
+        category.CustomerCategoryId = currentRow.Get<int>("CustomCaregoryId");
+        category.CategoryName = currentRow.Get<int>("CategoryName");
+
+        model.CustomerCategory = category;    })
     .Fetch();
 ```
