@@ -7,6 +7,7 @@ Customer customer =
 ```cs
 Customer customer = 
     db.Query<Customer>(
-        "select * from Customers where CustomerId = @CustomerId",new { CustomerId = 1 }
+        "select * from Customers where CustomerId = @CustomerId",
+        new { CustomerId = 1 }
     ).Single();
 ```
