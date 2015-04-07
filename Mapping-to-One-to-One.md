@@ -9,8 +9,8 @@ public class Customer
 
 public class CustomerCategory
 {
-    public int CustomerCategoryId;
-    public int CategoryName;
+    public int CustomerCategoryId { get; set; };
+    public int CategoryName { get; set; };
 }
 ```
 ## Mapping by manual
