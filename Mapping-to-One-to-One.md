@@ -13,18 +13,6 @@ public class CustomerCategory
     public int CategoryName;
 }
 ```
-## Mapping by Map function
-```cs
-List<Customer> customers =
-    db.Query<Customer>(
-        "select * from Customers where CustomerId > @CustomerId",
-        new { CustomerId = 10 })    
-    .ForEach((model, currentRow, state) =>
-    {
-        model.CustomerCategory = currentRow.Map<CustomerCategory>();
-    })
-    .Fetch();
-```
 ## Mapping by manual
 ```cs
 List<Customer> customers =
@@ -38,6 +26,18 @@ List<Customer> customers =
         category.CategoryName = currentRow.Get<int>("CategoryName");
 
         model.CustomerCategory = category;
+    })
+    .Fetch();
+```
+## Mapping by Map function
+```cs
+List<Customer> customers =
+    db.Query<Customer>(
+        "select * from Customers where CustomerId > @CustomerId",
+        new { CustomerId = 10 })    
+    .ForEach((model, currentRow, state) =>
+    {
+        model.CustomerCategory = currentRow.Map<CustomerCategory>();
     })
     .Fetch();
 ```
