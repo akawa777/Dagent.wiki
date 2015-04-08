@@ -11,8 +11,8 @@ public class Customer
 DagentDatabase db = new DagentDatabase("connectionStringName");
 List<Customer> customers = db.Query<Customer>("select * from Customers").Fetch();
 ```
-
-## Query
+## Standard Features
+### Query
 1. [Single](wiki/Query Single)
 1. [List](wiki/Query List)
 1. [Paging](wiki/Query Paging)
@@ -20,10 +20,10 @@ List<Customer> customers = db.Query<Customer>("select * from Customers").Fetch()
 1. [Mapping to One-to-One](wiki/Mapping to One-to-One)
 1. [Mapping to One-to-Many](wiki/Mapping to One-to-Many)
 
-## Command
+### Command
 1. [Insert Update Delete](wiki/Insert Update Delete)
 
-## Connection
+### Connection
 1. [Connection Scope](wiki/Connection Scope)
 1. [Transaction Scope](wiki/Transaction Scope)
 
