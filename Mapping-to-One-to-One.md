@@ -55,7 +55,7 @@ List<Customer> customers =
         new { CustomerId = 10 })    
     .ForEach((model, currentRow, state) => 
     {
-        currentRow.Map(model, x => x.CustomerCategory);
+        currentRow.Map(model, x => x.CustomerCategory).Do();
     })
     .Fetch();
 ```
