@@ -21,9 +21,7 @@ List<Customer> customers = db.Query<Customer>("select * from Customers").Fetch()
 1. [Mapping to One-to-Many](wiki/Mapping to One-to-Many)
 
 ## Command
-1. [Insert](wiki/Command Insert)
-1. [Update](wiki/Command Update)
-1. [Delete](wiki/Command Delete)
+1. [Insert Update Delete](wiki/Insert Update Delete)
 
 ## Connection
 1. [Connection Scope](wiki/Connection Scope)
