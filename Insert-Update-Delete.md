@@ -15,11 +15,10 @@ db.Command<Customer>("Customers", "CustomerId").Delete(customer);
 ```
 ## Mapping by manual
 ```cs
-Customer customer = new Customer();            
+Customer customer = new Customer { CustomerId = 1 };
 
 db.Command<Customer>("Customer", "CustomerId").Map((updateRow, model) =>
 {
-    updateRow["CustomerId"] = 1;
     updateRow["Name"] = "Ziba-nyan";
 })
 .Insert(customer);
