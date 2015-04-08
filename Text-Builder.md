@@ -12,13 +12,19 @@ string selectSql = @"
         {{where}} ";
 
 
-TextBuilder textBuilder = new TextBuilder(selectSql, new { where = "Customer.CustomerId > @CustomerId" });
+TextBuilder textBuilder = new TextBuilder(
+    selectSql, 
+    new { where = "Customer.CustomerId > @CustomerId" }
+);
 
 string orderSql = @"
     order by
         {{order}} ";
 
-textBuilder.Append(orderSql, new { order = "Customer.CustomerId, CustomerPurchase.PurchaseNo" });
+textBuilder.Append(
+    orderSql, 
+    new { order = "Customer.CustomerId, CustomerPurchase.PurchaseNo" }
+);
 
 string sqlSelectOrder = textBuilder.Generate();
 
