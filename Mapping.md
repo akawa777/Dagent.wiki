@@ -5,9 +5,9 @@ List<Customer> customers =
         "select * from Customers where CustomerId > @CustomerId",
         new { CustomerId = 10 })
     .ForEach((model, currentRow, state) =>
-     {
-         model.CustomerId = currentRow.Get<int>("CustomerId");
-         model.Name = currentRow.Get<string>("Name");
-     })
+    {
+        model.CustomerId = currentRow.Get<int>("CustomerId");
+        model.Name = currentRow.Get<string>("Name");
+    })
     .Fetch();
 ```
