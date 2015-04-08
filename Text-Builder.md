@@ -9,21 +9,21 @@ string selectSql = @"
     on                    
         CustomerPurchase.CustomerId = Customer.CustomerId
     where 
-        {{where}} ";
+        {{condition}} ";
 
 
 TextBuilder textBuilder = new TextBuilder(
     selectSql, 
-    new { where = "Customer.CustomerId > @CustomerId" }
+    new { condition = "Customer.CustomerId > @CustomerId" }
 );
 
 string orderSql = @"
     order by
-        {{order}} ";
+        {{sort}} ";
 
 textBuilder.Append(
     orderSql, 
-    new { order = "Customer.CustomerId, CustomerPurchase.PurchaseNo" }
+    new { sort = "Customer.CustomerId, CustomerPurchase.PurchaseNo" }
 );
 
 string sqlSelectOrder = textBuilder.Generate();
@@ -32,7 +32,7 @@ DagentDatabase db = new DagentDatabase("connectionStringName");
 
 db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 })
 .Unique("CustomerId")
-.ForEach((sqlWithOrder, currentRow, state) =>
+.ForEach((model, currentRow, state) =>
 {
     currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo");
 })
