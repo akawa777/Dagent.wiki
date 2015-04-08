@@ -28,7 +28,10 @@ List<Customer> customers =
         on
             CustomerPurchase.CustomerId = Customer.CustomerId
         where 
-            Customer.CustomerId > @CustomerId",
+            Customer.CustomerId > @CustomerId
+        order by
+            Customer.CustomerId,
+            CustomerPurchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
     .ForEach((model, currentRow, state) =>
@@ -63,7 +66,10 @@ List<Customer> customers =
         on
             CustomerPurchase.CustomerId = Customer.CustomerId
         where 
-            Customer.CustomerId > @CustomerId",
+            Customer.CustomerId > @CustomerId
+        order by
+            Customer.CustomerId,
+            CustomerPurchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
     .ForEach((model, currentRow, state) => 
