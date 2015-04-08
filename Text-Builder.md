@@ -30,11 +30,12 @@ string sqlSelectOrder = textBuilder.Generate();
 
 DagentDatabase db = new DagentDatabase("connectionStringName");
 
-db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 })
-.Unique("CustomerId")
-.ForEach((model, currentRow, state) =>
-{
-    currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo");
-})
-.Fetch();
+List<Customer> customers =
+    db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 })
+    .Unique("CustomerId")
+    .ForEach((model, currentRow, state) =>
+    {
+        currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo");
+    })
+    .Fetch();
 ```
