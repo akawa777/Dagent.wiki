@@ -66,6 +66,9 @@ List<Customer> customers =
             Customer.CustomerId > @CustomerId",
         new { CustomerId = 10 })
     .Unique("CustomerId")
-    .ForEach((model, currentRow, state) => currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo"))
+    .ForEach((model, currentRow, state) => 
+    {
+        currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo");
+    })
     .Fetch();
 ```
