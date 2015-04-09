@@ -17,9 +17,9 @@ db.Command<Customer>("Customers", "CustomerId").Delete(customer);
 ```cs
 Customer customer = new Customer { CustomerId = 1 };
 
-db.Command<Customer>("Customer", "CustomerId").Map((updateRow, model) =>
+db.Command<Customer>("Customer", "CustomerId").Map((row, model) =>
 {
-    updateRow["Name"] = "Ziba-nyan";
+    row["Name"] = "Ziba-nyan";
 })
 .Insert(customer);
 ```
