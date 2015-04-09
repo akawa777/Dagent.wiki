@@ -56,6 +56,7 @@ List<Customer> customers =
 ```
 ## Mapping by Map function
 ```cs
+List<Customer> customers =
     db.Query<Customer>(@"
         select 
             * 
