@@ -4,7 +4,7 @@ public class Customer
 {
     public int CustomerId { get; set; }
     public string Name { get; set; }
-    public List<CustomerPurchase> CustomerPurchases { get; set; } 
+    public List<CustomerPurchase> Purchases { get; set; } 
 }
 
 public class CustomerPurchase
@@ -24,21 +24,21 @@ List<Customer> customers =
         from 
             Customers Customer
         left join
-            CustomerPurchases CustomerPurchase
+            CustomerPurchases Purchase
         on
-            CustomerPurchase.CustomerId = Customer.CustomerId
+            Purchase.CustomerId = Customer.CustomerId
         where 
             Customer.CustomerId > @CustomerId
         order by
             Customer.CustomerId,
-            CustomerPurchase.PurchaseNo ",
+            Purchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
     .ForEach((model, currentRow, state) =>
     {
-        if (model.CustomerPurchases == null)
+        if (model.Purchase== null)
         {
-            model.CustomerPurchases = new List<CustomerPurchase>();
+            model.Purchase= new List<CustomerPurchase>();
         }
 
         if (currentRow["PurchaseNo"] != DBNull.Value)
@@ -48,7 +48,7 @@ List<Customer> customers =
             purchase.PurchaseNo = currentRow.Get<int>("PurchaseNo");
             purchase.PurchaseContent = currentRow.Get<string>("PurchaseContent");
 
-            model.CustomerPurchases.Add(purchase);
+            model.Purchase.Add(purchase);
         }        
     })
     .Fetch();
@@ -62,14 +62,14 @@ List<Customer> customers =
         from 
             Customers Customer
         left join
-            CustomerPurchases CustomerPurchase
+            CustomerPurchases Purchase
         on
             CustomerPurchase.CustomerId = Customer.CustomerId
         where 
             Customer.CustomerId > @CustomerId
         order by
             Customer.CustomerId,
-            CustomerPurchase.PurchaseNo ",
+            Purchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
     .Each((model, row) => row.Map(model, x => x.Purchases, "PurchaseNo").Do())
