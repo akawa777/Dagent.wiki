@@ -36,9 +36,9 @@ List<Customer> customers =
     .Unique("CustomerId")
     .Each((model, row) =>
     {
-        if (model.Purchase== null)
+        if (model.Purchases == null)
         {
-            model.Purchase= new List<CustomerPurchase>();
+            model.Purchases = new List<CustomerPurchase>();
         }
 
         if (row["PurchaseNo"] != DBNull.Value)
@@ -48,7 +48,7 @@ List<Customer> customers =
             purchase.PurchaseNo = row.Get<int>("PurchaseNo");
             purchase.PurchaseContent = row.Get<string>("PurchaseContent");
 
-            model.Purchase.Add(purchase);
+            model.Purchases.Add(purchase);
         }        
     })
     .Fetch();
