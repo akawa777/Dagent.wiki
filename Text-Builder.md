@@ -8,7 +8,6 @@ string selectSql = @"
     where 
         {{condition}}";
 
-
 TextBuilder textBuilder = new TextBuilder(
     selectSql,
     new { condition = "Customer.CustomerId > @CustomerId" }
