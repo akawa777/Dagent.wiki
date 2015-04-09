@@ -34,19 +34,19 @@ List<Customer> customers =
             Purchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
-    .ForEach((model, currentRow, state) =>
+    .Each((model, row) =>
     {
         if (model.Purchase== null)
         {
             model.Purchase= new List<CustomerPurchase>();
         }
 
-        if (currentRow["PurchaseNo"] != DBNull.Value)
+        if (row["PurchaseNo"] != DBNull.Value)
         {
             CustomerPurchase purchase = new CustomerPurchase();
-            purchase.CustomerId = currentRow.Get<int>("CustomerId");
-            purchase.PurchaseNo = currentRow.Get<int>("PurchaseNo");
-            purchase.PurchaseContent = currentRow.Get<string>("PurchaseContent");
+            purchase.CustomerId = row.Get<int>("CustomerId");
+            purchase.PurchaseNo = row.Get<int>("PurchaseNo");
+            purchase.PurchaseContent = row.Get<string>("PurchaseContent");
 
             model.Purchase.Add(purchase);
         }        
