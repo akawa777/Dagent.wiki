@@ -6,7 +6,7 @@ public class Customer
     public string Name { get; set; }
     public int CustomerCategoryId { get; set; }
 
-    public CustomerCategory CustomerCategory { get; set; }
+    public CustomerCategory Category { get; set; }
 }
 
 public class CustomerCategory
