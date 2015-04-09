@@ -27,12 +27,12 @@ List<Customer> customers =
         left join
             CustomerPurchases Purchase
         on
-            Purchase.CustomerId = Customer.CustomerId
+            CustomerPurchase.CustomerId = Customer.CustomerId
         where 
             Customer.CustomerId > @CustomerId
         order by
             Customer.CustomerId,
-            Purchase.PurchaseNo ",
+            Purchase.PurchaseNo",
         new { CustomerId = 10 })
     .Unique("CustomerId")
     .Each((model, row) =>
@@ -52,11 +52,10 @@ List<Customer> customers =
             model.Purchases.Add(purchase);
         }        
     })
-    .Fetch();
+    .List();
 ```
 ## Mapping by Map function
 ```cs
-List<Customer> customers =
     db.Query<Customer>(@"
         select 
             * 
@@ -70,9 +69,12 @@ List<Customer> customers =
             Customer.CustomerId > @CustomerId
         order by
             Customer.CustomerId,
-            Purchase.PurchaseNo ",
+            Purchase.PurchaseNo",
         new { CustomerId = 10 })
     .Unique("CustomerId")
-    .Each((model, row) => row.Map(model, x => x.Purchases, "PurchaseNo").Do())
-    .Fetch();
+    .Each((model, row) => 
+    {
+        row.Map(model, x => x.Purchases, "PurchaseNo").Do();
+    })
+    .List();
 ```
