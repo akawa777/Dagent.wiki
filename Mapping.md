@@ -9,5 +9,5 @@ List<Customer> customers =
         model.CustomerId = row.Get<int>("CustomerId");
         model.Name = row.Get<string>("Name");
     })
-    .Fetch();
+    .List();
 ```
