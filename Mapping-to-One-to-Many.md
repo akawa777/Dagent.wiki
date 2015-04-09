@@ -72,6 +72,6 @@ List<Customer> customers =
             CustomerPurchase.PurchaseNo ",
         new { CustomerId = 10 })
     .Unique("CustomerId")
-    .Each((model, row) => row.Map(model, x => x.CustomerPurchases, "PurchaseNo").Do())
+    .Each((model, row) => row.Map(model, x => x.Purchases, "PurchaseNo").Do())
     .Fetch();
 ```
