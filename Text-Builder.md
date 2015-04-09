@@ -1,29 +1,26 @@
+Creating a SQL
 ```cs
 string selectSql = @"
     select 
         * 
     from 
-        Customers Customer
-    left join
-        CustomerPurchases CustomerPurchase
-    on                    
-        CustomerPurchase.CustomerId = Customer.CustomerId
+        Customers Customer    
     where 
-        {{condition}} ";
+        {{condition}}";
 
 
 TextBuilder textBuilder = new TextBuilder(
-    selectSql, 
+    selectSql,
     new { condition = "Customer.CustomerId > @CustomerId" }
 );
 
 string orderSql = @"
     order by
-        {{sort}} ";
+        {{sort}}";
 
 textBuilder.Append(
-    orderSql, 
-    new { sort = "Customer.CustomerId, CustomerPurchase.PurchaseNo" }
+    orderSql,
+    new { sort = "Customer.Name" }
 );
 
 string sqlSelectOrder = textBuilder.Generate();
@@ -31,11 +28,5 @@ string sqlSelectOrder = textBuilder.Generate();
 DagentDatabase db = new DagentDatabase("connectionStringName");
 
 List<Customer> customers =
-    db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 })
-    .Unique("CustomerId")
-    .ForEach((model, currentRow, state) =>
-    {
-        currentRow.Map(model, x => x.CustomerPurchases).Do("PurchaseNo");
-    })
-    .Fetch();
+    db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 }).List();
 ```
