@@ -19,6 +19,7 @@ List<Customer> customers = db.Query<Customer>("select * from Customers").List();
 1. [Mapping](wiki/Mapping)
 1. [Mapping to One-to-One](wiki/Mapping to One-to-One)
 1. [Mapping to One-to-Many](wiki/Mapping to One-to-Many)
+1. [Mapping to Nested Objects](wiki/Mapping to Nested Objects)
 
 ### Command
 1. [Insert Update Delete](wiki/Insert Update Delete)
