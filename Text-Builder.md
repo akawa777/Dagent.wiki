@@ -1,4 +1,4 @@
-## Creating a SQL
+## Creating SQL
 ```cs
 string selectSql = @"
     select 
