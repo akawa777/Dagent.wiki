@@ -27,16 +27,16 @@ List<Customer> customers =
             Category.CustomerCategoryId = Customer.CustomerCategoryId
         where 
             Customer.CustomerId > @CustomerId",
-    new { CustomerId = 10 })
-    .ForEach((model, currentRow, state) =>
+        new { CustomerId = 10 })
+    .Each((model, row) =>
     {
         CustomerCategory category = new CustomerCategory();
-        category.CustomerCategoryId = currentRow.Get<int>("CustomCaregoryId");
-        category.CategoryName = currentRow.Get<string>("CategoryName");
+        category.CustomerCategoryId = row.Get<int>("CustomCaregoryId");
+        category.CategoryName = row.Get<string>("CategoryName");
 
-        model.CustomerCategory = category;
+        model.Category = category;        
     })
-    .Fetch();
+    .List();
 ```
 ## Mapping by Map function
 ```cs
@@ -52,10 +52,7 @@ List<Customer> customers =
             Category.CustomerCategoryId = Customer.CustomerCategoryId
         where 
             Customer.CustomerId > @CustomerId",
-        new { CustomerId = 10 })    
-    .ForEach((model, currentRow, state) => 
-    {
-        currentRow.Map(model, x => x.CustomerCategory).Do();
-    })
-    .Fetch();
+        new { CustomerId = 10 })
+    .Each((model, row) => row.Map(model, x => x.Category, "CustomerCagetoryId").Do())
+    .List();
 ```
