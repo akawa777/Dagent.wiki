@@ -53,6 +53,9 @@ List<Customer> customers =
         where 
             Customer.CustomerId > @CustomerId",
         new { CustomerId = 10 })
-    .Each((model, row) => row.Map(model, x => x.Category, "CustomerCagetoryId").Do())
+    .Each((model, row) =>
+    {
+        row.Map(model, x => x.Category, "CustomerCagetoryId").Do();
+    })
     .List();
 ```
