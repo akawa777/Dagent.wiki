@@ -1,4 +1,4 @@
-## Mapping by ForEach
+## Mapping by Each
 ```cs
 List<Customer> customers =
     db.Query<Customer>(
