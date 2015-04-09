@@ -4,6 +4,8 @@ public class Customer
 {
     public int CustomerId { get; set; }
     public string Name { get; set; }
+    public int CustomerCategoryId { get; set; }
+
     public CustomerCategory CustomerCategory { get; set; }
 }
 
