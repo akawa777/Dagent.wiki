@@ -98,7 +98,7 @@ List<Customer> customers =
     .Each((model, row) =>
     {
         row.Map(model, x => x.Purchases, "PurchaseNo")
-            .Unique("PurchaseNo")
+            .Unique("CustomerId", "PurchaseNo")
             .Each(purchase => 
             {
                 row.Map(purchase, x => x.Product).Do();
