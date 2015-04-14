@@ -6,7 +6,8 @@ Properties will mapping the same column names.
 public class User
 {
     public int UserId { get; set; }
-    public string UserName { get; set; }
+    public string Name { get; set; }
+    public string FullName { get; set; }
 }
 ```
 ### Property Setting
@@ -18,8 +19,9 @@ List<User> customers =
     .Config(config =>
     {
         config.Map<User>()
-            .Column("customerId", x => x.UserId)
-            .Column("name", x => x.UserName);
+            .Column(x => x.UserId, "customerId")
+            .Column(x => x.FullName, "name")
+            .Ignore(x => x.Name);
     })    
     .List();
 ```
