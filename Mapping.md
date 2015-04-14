@@ -1,17 +1,7 @@
-## Each
-```cs
-List<Customer> customers =
-    db.Query<Customer>(
-        "select * from Customers where CustomerId > @CustomerId",
-        new { CustomerId = 10 })
-    .Each((model, row) =>
-    {
-        model.CustomerId = row.Get<int>("CustomerId");
-        model.Name = row.Get<string>("Name");
-    })
-    .List();
-```
+## Basic
+Properties will mapping the same column names.
 ## Config
+Property can set for each column name.
 ### Target Model
 ```cs
 public class User
@@ -20,7 +10,7 @@ public class User
     public string UserName { get; set; }
 }
 ```
-### Set Column
+### Property Setting
 ```cs
 List<User> customers =
     db.Query<User>(
@@ -32,5 +22,18 @@ List<User> customers =
             .Column("customerId", x => x.UserId)
             .Column("name", x => x.UserName);
     })    
+    .List();
+```
+## Each
+```cs
+List<Customer> customers =
+    db.Query<Customer>(
+        "select * from Customers where CustomerId > @CustomerId",
+        new { CustomerId = 10 })
+    .Each((model, row) =>
+    {
+        model.CustomerId = row.Get<int>("CustomerId");
+        model.Name = row.Get<string>("Name");
+    })
     .List();
 ```
