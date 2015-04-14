@@ -29,8 +29,8 @@ List<User> customers =
     .Config(config =>
     {
         config.Map<User>()
-            .SetColumn("customerId", x => x.UserId)
-            .SetColumn("name", x => x.UserName);
+            .Column("customerId", x => x.UserId)
+            .Column("name", x => x.UserName);
     })    
     .List();
 ```
