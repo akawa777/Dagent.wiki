@@ -1,7 +1,6 @@
 ## Basic
 Properties will mapping the same column names.
 ## Config
-Property can set for each column name.
 ### Target Model
 ```cs
 public class User
