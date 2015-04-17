@@ -22,10 +22,10 @@ textBuilder.Append(
     new { sort = "Customer.Name" }
 );
 
-string sqlSelectOrder = textBuilder.Generate();
+string selectOrderSql = textBuilder.Generate();
 
 DagentDatabase db = new DagentDatabase("connectionStringName");
 
 List<Customer> customers =
-    db.Query<Customer>(sqlSelectOrder, new { CustomerId = 10 }).List();
+    db.Query<Customer>(selectOrderSql, new { CustomerId = 10 }).List();
 ```
