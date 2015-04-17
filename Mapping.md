@@ -10,7 +10,7 @@ public class User
     public string FullName { get; set; }
 }
 ```
-### Property Setting
+### Property setting
 ```cs
 List<User> customers =
     db.Query<User>(
@@ -25,7 +25,7 @@ List<User> customers =
     })    
     .List();
 ```
-## Manual Mapping by Each function
+## Manual mapping by Each function
 ```cs
 List<Customer> customers =
     db.Query<Customer>(
