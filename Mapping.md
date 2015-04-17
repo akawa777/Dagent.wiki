@@ -25,7 +25,7 @@ List<User> customers =
     })    
     .List();
 ```
-## Each
+## Manual Mapping by Each function
 ```cs
 List<Customer> customers =
     db.Query<Customer>(
