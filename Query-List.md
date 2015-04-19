@@ -1,7 +1,7 @@
 ## List by Table Name
 ```cs
 List<Customer> customers = 
-    db.Query<Customer>(new { CustomerCategoryId = 10 }).List();               
+    db.Query<Customer>("Customers", new { CustomerCategoryId = 10 }).List();               
 ```
 ## List by Sql
 ```cs
