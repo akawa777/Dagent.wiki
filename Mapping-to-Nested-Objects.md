@@ -5,6 +5,62 @@ public class Customer
     public int CustomerId { get; set; }
     public string Name { get; set; }
 
+    public Address Address { get; set; } 
+}
+
+public class Address
+{
+    public string Street { get; set; }
+    public string City { get; set; }
+}
+```
+## Mapping by manual
+```cs
+List<Customer> customers =
+    db.Query<Customer>(@"
+        select 
+            * 
+        from 
+            Customers        
+        where 
+            CustomerId > @CustomerId
+        order by
+            CustomerId",
+        new { CustomerId = 10 })    
+    .Each((model, row) =>
+    {
+        model.Adress = new Adress();
+        model.Adress.Street = row.Get<string>("Street");
+        model.Adress.City = row.Get<string>("City");
+    })
+    .List();
+```
+## Mapping by Map function
+```cs
+List<Customer> customers =
+    db.Query<Customer>(@"
+        select 
+            * 
+        from 
+            Customers        
+        where 
+            CustomerId > @CustomerId
+        order by
+            CustomerId",
+        new { CustomerId = 10 })    
+    .Each((model, row) =>
+    {
+        row.Map(model, x => x.Adress).Do();
+    })
+    .List();
+```
+## Next Target Models
+```cs
+public class Customer
+{
+    public int CustomerId { get; set; }
+    public string Name { get; set; }
+
     public List<CustomerPurchase> Purchases { get; set; } 
 }
 
