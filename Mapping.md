@@ -10,7 +10,7 @@ public class User
     public string FullName { get; set; }
 }
 ```
-### Property setting
+### Properties setting
 ```cs
 List<User> users =
     db.Query<User>(
