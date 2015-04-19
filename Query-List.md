@@ -1,4 +1,4 @@
-## Single by Table Name
+## List by Table Name
 ```cs
 List<Customer> customers = 
     db.Query<Customer>(new { CustomerCategoryId = 10 }).List();               
