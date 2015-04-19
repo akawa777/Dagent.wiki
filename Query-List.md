@@ -7,7 +7,7 @@ List<Customer> customers =
 ```cs
 List<Customer> customers = 
     db.Query<Customer>(
-        "select * from Customers where CustomerId > @CustomerId", 
-        new { CustomerId = 10 })
+        "select * from Customers where CustomerCategoryId = @CustomerCategoryId", 
+        new { CustomerCategoryId = 10 })
     .List();               
 ```
