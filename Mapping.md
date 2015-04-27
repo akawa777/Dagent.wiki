@@ -1,6 +1,6 @@
 ## Basic
 Properties will mapping the same column names.
-## Config
+## Manual Mapping
 ### Target Model
 ```cs
 public class User
@@ -10,31 +10,17 @@ public class User
     public string FullName { get; set; }
 }
 ```
-### Properties setting
+## Mapping by Each function
 ```cs
-List<User> users =
+List<User> customers =
     db.Query<User>(
         "select * from Customers where CustomerId > @CustomerId",
         new { CustomerId = 10 })
-    .Config(config =>
-    {
-        config.Map<User>()
-            .Column(x => x.UserId, "CustomerId")
-            .Column(x => x.FullName, "Name")
-            .Ignore(x => x.Name);
-    })    
-    .List();
-```
-## Manual mapping by Each function
-```cs
-List<Customer> customers =
-    db.Query<Customer>(
-        "select * from Customers where CustomerId > @CustomerId",
-        new { CustomerId = 10 })
+    .Ignore(x => x.Name)
     .Each((model, row) =>
     {
-        model.CustomerId = row.Get<int>("CustomerId");
-        model.Name = row.Get<string>("Name");
+        model.UserId = row.Get<int>("CustomerId");
+        model.FullName = row.Get<string>("Name");
     })
     .List();
 ```
