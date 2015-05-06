@@ -13,8 +13,15 @@ public class User
 ## Mapping by Each function
 ```cs
 List<User> users =
-    db.Query<User>(
-        "select * from Customers where CustomerId > @CustomerId",
+    db.Query<User>("
+        select
+           *
+        from
+            Customers
+        where
+            CustomerId > @CustomerId
+        order by
+            CustomerId",
         new { CustomerId = 10 })
     .Ignore(x => x.Name)
     .Each((model, row) =>
