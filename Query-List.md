@@ -1,4 +1,4 @@
-## List by Table name
+## List by Table Name
 ```cs
 List<Customer> customers = 
     db.Query<Customer>("Customers").List();               
