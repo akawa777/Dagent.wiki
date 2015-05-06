@@ -1,3 +1,8 @@
+## List by Table name
+```cs
+List<Customer> customers = 
+    db.Query<Customer>("Customers").List();               
+```
 ## List by Sql
 ```cs
 List<Customer> customers = 
