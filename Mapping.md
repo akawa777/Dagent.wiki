@@ -12,7 +12,7 @@ public class User
 ```
 ## Mapping by Each function
 ```cs
-List<User> customers =
+List<User> users =
     db.Query<User>(
         "select * from Customers where CustomerId > @CustomerId",
         new { CustomerId = 10 })
