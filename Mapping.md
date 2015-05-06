@@ -13,7 +13,7 @@ public class User
 ## Mapping by Each function
 ```cs
 List<User> users =
-    db.Query<User>("
+    db.Query<User>(@"
         select
            *
         from
