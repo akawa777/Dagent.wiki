@@ -3,8 +3,8 @@
 int totalCount = 0;
 
 List<Customer> customers =
-    db.Query<Customer>(
-        "select
+    db.Query<Customer>("
+         select
             *
          from
              Customers
