@@ -3,7 +3,7 @@
 int totalCount = 0;
 
 List<Customer> customers =
-    db.Query<Customer>("
+    db.Query<Customer>(@"
          select
             *
          from
