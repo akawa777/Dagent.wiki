@@ -55,7 +55,9 @@ List<Customer> customers =
         on
             Category.CustomerCategoryId = Customer.CustomerCategoryId
         where 
-            Customer.CustomerId > @CustomerId",
+            Customer.CustomerId > @CustomerId
+        order by
+            Customer.CustomerId",
         new { CustomerId = 10 })
     .Each((model, row) =>
     {
