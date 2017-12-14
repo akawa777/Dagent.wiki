@@ -13,7 +13,7 @@ List<Customer> customers = db.Query<Customer>("select * from Customers").List();
 ```
 ## Standard Features
 ### Query
-1. [Single](Query Single)
+1. [Single](wiki/Query-Single)
 1. [List](wiki/Query List)
 1. [Paging](wiki/Query Paging)
 1. [Mapping](wiki/Mapping)
